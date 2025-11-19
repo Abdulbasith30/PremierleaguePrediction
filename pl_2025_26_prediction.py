@@ -360,7 +360,22 @@ def main():
             f"{int(row['predicted_rank'])}. {row['team']} "
             f"(expected pos {row['expected_position']:.2f})"
         )
+        
+def predict_table():
+    season_files = [
+        os.path.join(os.path.dirname(__file__), "eng1_2018-19.csv"),
+        os.path.join(os.path.dirname(__file__), "eng1_2019-20.csv"),
+        os.path.join(os.path.dirname(__file__), "eng1_2020-21.csv"),
+        os.path.join(os.path.dirname(__file__), "eng1_2021-22.csv"),
+        os.path.join(os.path.dirname(__file__), "eng1_2022-23.csv"),
+        os.path.join(os.path.dirname(__file__), "eng1_2023-24.csv"),
+    ]
 
+    X_train, y_train, latest_features = prepare_training_data(season_files)
+    model = build_and_train_model(X_train, y_train)
+    predictions = predict_league_table(model, latest_features)
+    predictions = predictions.iloc[:20].copy()
+    return predictions
 
 if __name__ == "__main__":
     main()
